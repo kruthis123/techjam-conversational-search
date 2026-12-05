@@ -327,6 +327,8 @@ Compare route-level target presence, full union, post-RRF order, and several cut
 
 ## M5 — Ranking baseline
 
+- Status: `Complete — 2026-12-05`
+
 ### Outcome
 
 Confirmed and provisional candidates receive deterministic final ordering from direct current relevance, retrieval evidence, soft preferences, and popularity tie-breaking without signal duplication.
@@ -360,6 +362,21 @@ Use fixed retained candidate sets to select weights and penalty values, measure 
 - Feature ownership prevents double counting.
 - Parameter choices have tuning evidence.
 - Exact hierarchy is retained or reopened according to its recorded sensitivity trigger.
+
+### Completion evidence
+
+- `TASK-028` through `TASK-030` are independently reviewed and verified; all
+  127 deterministic tests pass.
+- The user ran the fixed 160-session tuning experiment. Fusion order achieved
+  HitRate@10 `0.15625` and MRR `0.057525`; light uncertainty achieved
+  HitRate@10 `0.25625` and MRR `0.101647`.
+- Light uncertainty brought 16 targets into the top ten and lost none relative
+  to fusion. Moderate uncertainty had identical target ranks and metrics.
+- On `2026-12-05`, the user selected light uncertainty provisionally and retained
+  exact comparison. Both must be revisited after dialogue integration.
+- The protected holdout was not evaluated. The report and its reproducibility
+  manifest are preserved in `tmp/m5-ranking-tuning.json`; full interpretation
+  and the report digest are recorded in the M5 experiment guide.
 
 ## M6 — Dialogue policy and minimal contract response
 
