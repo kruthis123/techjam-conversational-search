@@ -380,6 +380,13 @@ Use fixed retained candidate sets to select weights and penalty values, measure 
 
 ## M6 — Dialogue policy and minimal contract response
 
+- Status: `Complete — 2026-12-05`
+- Verified tasks: `TASK-031` through `TASK-033`; 149 repository tests pass.
+- Experiment: `docs/experiments/M6-dialogue-experiment.md` compares two policies
+  across nine fixed toy fixtures (18 traces). The user ran the experiment and
+  retained branch-impact selection provisionally with existing safeguards.
+  Full Agent integration belongs to M7.
+
 ### Outcome
 
 The agent selects a useful allowed `ask_attribute`, recommends on every valid turn, applies the final-turn rule, handles no-candidate output, and emits an automatically validated minimal response.
@@ -415,6 +422,21 @@ Trace fixed dialogue states and simulator-permitted replies through eligibility 
 - Selected questions have measurable downstream effect on the fixed examples.
 - Answered attributes are not repeated.
 - Every terminal path is defined and contract-valid except explicitly reported failed experimental runs.
+
+### Completion evidence
+
+- `TASK-031` through `TASK-033` are independently reviewed and verified.
+- User-run evidence is preserved in `tmp/m6-dialogue.json`; its digest and
+  interpretation are recorded in the M6 experiment guide.
+- Useful and provisional-only examples show target ordering movement from 2 to
+  1 after the color reply. Distinct retrieval scores demonstrate no-effect
+  abstention; no-preference and prior-question cases demonstrate no repetition.
+- Empty-pool, final-turn, unresolved-reply, and deliberately invalid-output
+  paths are inspectable and behave as selected. Ordinary responses validate.
+- On `2026-12-05`, the user retained the branch-impact question policy
+  provisionally with the existing safeguards. Revisit effectiveness after M7
+  integration; the toy examples establish no official conversion improvement.
+- No protected holdout evaluation was performed.
 
 ## M7 — Fixed end-to-end agent and diagnostics
 

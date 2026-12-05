@@ -7,13 +7,13 @@ This file is the phase gate for Codex and the shared progress index.
 - Architecture status: `SYNTHESIZED` — architecture critique complete; blocking clarifications resolved
 - Active system-design area: `SD-12` — Synthesized; critique resolutions recorded
 - Active design record: `SDR-012` — Synthesized
-- Active implementation ADRs: `ADR-015` — Accepted
-- Active implementation task: `None` — M5 complete
-- Last verified implementation task: `TASK-030`
+- Active implementation ADRs: `ADR-015`, `ADR-016` — Accepted
+- Active implementation task: `None` — M6 complete
+- Last verified implementation task: `TASK-033`
 - Implementation roadmap: `Approved` by the user on `2026-09-17`
-- Active implementation milestone: `M5` — Complete
-- Next planning item: `Await the user's request to start M6; revisit light uncertainty, exact comparison, and cutoff 300 after dialogue integration`
-- Latest project update: `The user completed the 160-session M5 tuning experiment and selected light uncertainty provisionally, retained exact comparison, and requested reconsideration after dialogue integration. HitRate@10 was 0.25625 and MRR 0.101647; the protected holdout was not evaluated (2026-12-05)`
+- Active implementation milestone: `M6` — Complete
+- Next planning item: `Await the user's request to start M7; revisit dialogue effectiveness, light uncertainty, exact comparison, and cutoff 300 after integration`
+- Latest project update: `The user ran the 18-trace M6 toy experiment and retained the branch-impact question policy provisionally with existing safeguards. Revisit its effectiveness after M7 integration. All 149 tests pass; the experiment establishes bounded behavior and ordering effects, not end-to-end performance; the protected holdout remains untouched (2026-12-05)`
 
 ## Learning progress
 

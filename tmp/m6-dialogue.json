@@ -1,0 +1,6352 @@
+{
+  "scope": "Synthetic capability exercise; not official evaluator metrics or policy adoption.",
+  "traces": [
+    {
+      "fixture": {
+        "name": "useful_question",
+        "distinct_scores": false,
+        "scenario": "browsing",
+        "initial_message": "I'm looking for bags, but I'm still exploring.",
+        "prior_attribute": null,
+        "inject_empty_reply": false,
+        "empty_pool": false,
+        "turn": 1,
+        "invalid_response_probe": false
+      },
+      "policy": "recommend_only",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [
+        {
+          "parent_asin": "TOY-A",
+          "score": 1.0,
+          "route_evidence": []
+        },
+        {
+          "parent_asin": "TOY-B",
+          "score": 1.0,
+          "route_evidence": []
+        }
+      ],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "question_records": [],
+      "response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "response_valid": true,
+      "prior_simulator_reply": null,
+      "simulator_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "consumed_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "reply_source": "official_customer_reply",
+      "invalid_response_probe": null,
+      "boundary_used": false,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [
+            {
+              "turn": 2,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "next_response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "browsing",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": 2,
+        "rank_after": 2
+      }
+    },
+    {
+      "fixture": {
+        "name": "useful_question",
+        "distinct_scores": false,
+        "scenario": "browsing",
+        "initial_message": "I'm looking for bags, but I'm still exploring.",
+        "prior_attribute": null,
+        "inject_empty_reply": false,
+        "empty_pool": false,
+        "turn": 1,
+        "invalid_response_probe": false
+      },
+      "policy": "branch_impact",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [
+        {
+          "parent_asin": "TOY-A",
+          "score": 1.0,
+          "route_evidence": []
+        },
+        {
+          "parent_asin": "TOY-B",
+          "score": 1.0,
+          "route_evidence": []
+        }
+      ],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "decision": {
+        "ask_attribute": "color",
+        "question_values": [
+          {
+            "attribute": "color",
+            "coverage": 1.0,
+            "branches": [
+              {
+                "value": "blue",
+                "impact": [
+                  2,
+                  0,
+                  0
+                ]
+              },
+              {
+                "value": "red",
+                "impact": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "value": null,
+                "impact": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "mean_impact": [
+              0.6666666666666666,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "diagnostic": null
+      },
+      "question_records": [
+        {
+          "attribute": "color",
+          "coverage": 1.0,
+          "branches": [
+            {
+              "value": "blue",
+              "impact": [
+                2,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": "blue",
+                  "stance": "preferred"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 1.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                }
+              ]
+            },
+            {
+              "value": "red",
+              "impact": [
+                0,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": "red",
+                  "stance": "preferred"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 1.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                }
+              ]
+            },
+            {
+              "value": null,
+              "impact": [
+                0,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": null,
+                  "stance": "indifferent"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                }
+              ]
+            }
+          ],
+          "mean_impact": [
+            0.6666666666666666,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": "color",
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "response_valid": true,
+      "prior_simulator_reply": null,
+      "simulator_reply": "For that, what matters is: blue.",
+      "consumed_reply": "For that, what matters is: blue.",
+      "reply_source": "official_customer_reply",
+      "invalid_response_probe": null,
+      "boundary_used": false,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "For that, what matters is: blue.",
+              "ask_attribute": "color",
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            },
+            {
+              "attribute": "color",
+              "value": "blue",
+              "stance": "preferred"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [
+          "color"
+        ],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 1.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "next_response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-B"
+          },
+          {
+            "parent_asin": "TOY-A"
+          }
+        ]
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "browsing",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": 2,
+        "rank_after": 1
+      }
+    },
+    {
+      "fixture": {
+        "name": "no_effect",
+        "distinct_scores": true,
+        "scenario": "browsing",
+        "initial_message": "I'm looking for bags, but I'm still exploring.",
+        "prior_attribute": null,
+        "inject_empty_reply": false,
+        "empty_pool": false,
+        "turn": 1,
+        "invalid_response_probe": false
+      },
+      "policy": "recommend_only",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [
+        {
+          "parent_asin": "TOY-A",
+          "score": 2.0,
+          "route_evidence": []
+        },
+        {
+          "parent_asin": "TOY-B",
+          "score": 1.0,
+          "route_evidence": []
+        }
+      ],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 2.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 0.5,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "question_records": [],
+      "response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "response_valid": true,
+      "prior_simulator_reply": null,
+      "simulator_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "consumed_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "reply_source": "official_customer_reply",
+      "invalid_response_probe": null,
+      "boundary_used": false,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [
+            {
+              "turn": 2,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 2.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 0.5,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "next_response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "browsing",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": 2,
+        "rank_after": 2
+      }
+    },
+    {
+      "fixture": {
+        "name": "no_effect",
+        "distinct_scores": true,
+        "scenario": "browsing",
+        "initial_message": "I'm looking for bags, but I'm still exploring.",
+        "prior_attribute": null,
+        "inject_empty_reply": false,
+        "empty_pool": false,
+        "turn": 1,
+        "invalid_response_probe": false
+      },
+      "policy": "branch_impact",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [
+        {
+          "parent_asin": "TOY-A",
+          "score": 2.0,
+          "route_evidence": []
+        },
+        {
+          "parent_asin": "TOY-B",
+          "score": 1.0,
+          "route_evidence": []
+        }
+      ],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 2.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 0.5,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "decision": {
+        "ask_attribute": null,
+        "question_values": [
+          {
+            "attribute": "color",
+            "coverage": 1.0,
+            "branches": [
+              {
+                "value": "blue",
+                "impact": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "value": "red",
+                "impact": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "value": null,
+                "impact": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "mean_impact": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "diagnostic": null
+      },
+      "question_records": [
+        {
+          "attribute": "color",
+          "coverage": 1.0,
+          "branches": [
+            {
+              "value": "blue",
+              "impact": [
+                0,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": "blue",
+                  "stance": "preferred"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 2.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 0.5,
+                  "soft_preference": 1.0,
+                  "popularity": 0
+                }
+              ]
+            },
+            {
+              "value": "red",
+              "impact": [
+                0,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": "red",
+                  "stance": "preferred"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 2.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 1.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 0.5,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                }
+              ]
+            },
+            {
+              "value": null,
+              "impact": [
+                0,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": null,
+                  "stance": "indifferent"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 2.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 0.5,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                }
+              ]
+            }
+          ],
+          "mean_impact": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "response_valid": true,
+      "prior_simulator_reply": null,
+      "simulator_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "consumed_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "reply_source": "official_customer_reply",
+      "invalid_response_probe": null,
+      "boundary_used": false,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [
+            {
+              "turn": 2,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 2.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 0.5,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [
+          {
+            "attribute": "color",
+            "coverage": 1.0,
+            "branches": [
+              {
+                "value": "blue",
+                "impact": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "value": "red",
+                "impact": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "value": null,
+                "impact": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "mean_impact": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "diagnostic": null
+      },
+      "next_response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "browsing",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": 2,
+        "rank_after": 2
+      }
+    },
+    {
+      "fixture": {
+        "name": "no_preference",
+        "distinct_scores": false,
+        "scenario": "boundary",
+        "initial_message": "I'm looking for bags, but I'm still exploring.",
+        "prior_attribute": null,
+        "inject_empty_reply": false,
+        "empty_pool": false,
+        "turn": 1,
+        "invalid_response_probe": false
+      },
+      "policy": "recommend_only",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [
+        {
+          "parent_asin": "TOY-A",
+          "score": 1.0,
+          "route_evidence": []
+        },
+        {
+          "parent_asin": "TOY-B",
+          "score": 1.0,
+          "route_evidence": []
+        }
+      ],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "question_records": [],
+      "response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "response_valid": true,
+      "prior_simulator_reply": null,
+      "simulator_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "consumed_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "reply_source": "official_customer_reply",
+      "invalid_response_probe": null,
+      "boundary_used": false,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [
+            {
+              "turn": 2,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "next_response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "boundary",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": 2,
+        "rank_after": 2
+      }
+    },
+    {
+      "fixture": {
+        "name": "no_preference",
+        "distinct_scores": false,
+        "scenario": "boundary",
+        "initial_message": "I'm looking for bags, but I'm still exploring.",
+        "prior_attribute": null,
+        "inject_empty_reply": false,
+        "empty_pool": false,
+        "turn": 1,
+        "invalid_response_probe": false
+      },
+      "policy": "branch_impact",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [
+        {
+          "parent_asin": "TOY-A",
+          "score": 1.0,
+          "route_evidence": []
+        },
+        {
+          "parent_asin": "TOY-B",
+          "score": 1.0,
+          "route_evidence": []
+        }
+      ],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "decision": {
+        "ask_attribute": "color",
+        "question_values": [
+          {
+            "attribute": "color",
+            "coverage": 1.0,
+            "branches": [
+              {
+                "value": "blue",
+                "impact": [
+                  2,
+                  0,
+                  0
+                ]
+              },
+              {
+                "value": "red",
+                "impact": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "value": null,
+                "impact": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "mean_impact": [
+              0.6666666666666666,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "diagnostic": null
+      },
+      "question_records": [
+        {
+          "attribute": "color",
+          "coverage": 1.0,
+          "branches": [
+            {
+              "value": "blue",
+              "impact": [
+                2,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": "blue",
+                  "stance": "preferred"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 1.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                }
+              ]
+            },
+            {
+              "value": "red",
+              "impact": [
+                0,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": "red",
+                  "stance": "preferred"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 1.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                }
+              ]
+            },
+            {
+              "value": null,
+              "impact": [
+                0,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": null,
+                  "stance": "indifferent"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                }
+              ]
+            }
+          ],
+          "mean_impact": [
+            0.6666666666666666,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": "color",
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "response_valid": true,
+      "prior_simulator_reply": null,
+      "simulator_reply": "I don't have a preference for color; please use your judgment.",
+      "consumed_reply": "I don't have a preference for color; please use your judgment.",
+      "reply_source": "official_customer_reply",
+      "invalid_response_probe": null,
+      "boundary_used": true,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "I don't have a preference for color; please use your judgment.",
+              "ask_attribute": "color",
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            },
+            {
+              "attribute": "color",
+              "value": null,
+              "stance": "indifferent"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [
+          "color"
+        ],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "next_response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "boundary",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": 2,
+        "rank_after": 2
+      }
+    },
+    {
+      "fixture": {
+        "name": "already_asked",
+        "distinct_scores": false,
+        "scenario": "browsing",
+        "initial_message": "I'm looking for bags, but I'm still exploring.",
+        "prior_attribute": "color",
+        "inject_empty_reply": false,
+        "empty_pool": false,
+        "turn": 3,
+        "invalid_response_probe": false
+      },
+      "policy": "recommend_only",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [
+        {
+          "parent_asin": "TOY-A",
+          "score": 1.0,
+          "route_evidence": []
+        },
+        {
+          "parent_asin": "TOY-B",
+          "score": 1.0,
+          "route_evidence": []
+        }
+      ],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "For that, what matters is: blue.",
+              "ask_attribute": "color",
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            },
+            {
+              "attribute": "color",
+              "value": "blue",
+              "stance": "preferred"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [
+          "color"
+        ],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 1.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "question_records": [],
+      "response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-B"
+          },
+          {
+            "parent_asin": "TOY-A"
+          }
+        ]
+      },
+      "response_valid": true,
+      "prior_simulator_reply": "For that, what matters is: blue.",
+      "simulator_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "consumed_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "reply_source": "official_customer_reply",
+      "invalid_response_probe": null,
+      "boundary_used": false,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "For that, what matters is: blue.",
+              "ask_attribute": "color",
+              "unresolved": false
+            },
+            {
+              "turn": 4,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            },
+            {
+              "attribute": "color",
+              "value": "blue",
+              "stance": "preferred"
+            }
+          ],
+          "unresolved_turns": [
+            {
+              "turn": 4,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [
+          "color"
+        ],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 1.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "next_response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-B"
+          },
+          {
+            "parent_asin": "TOY-A"
+          }
+        ]
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "browsing",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": 1,
+        "rank_after": 1
+      }
+    },
+    {
+      "fixture": {
+        "name": "already_asked",
+        "distinct_scores": false,
+        "scenario": "browsing",
+        "initial_message": "I'm looking for bags, but I'm still exploring.",
+        "prior_attribute": "color",
+        "inject_empty_reply": false,
+        "empty_pool": false,
+        "turn": 3,
+        "invalid_response_probe": false
+      },
+      "policy": "branch_impact",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [
+        {
+          "parent_asin": "TOY-A",
+          "score": 1.0,
+          "route_evidence": []
+        },
+        {
+          "parent_asin": "TOY-B",
+          "score": 1.0,
+          "route_evidence": []
+        }
+      ],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "For that, what matters is: blue.",
+              "ask_attribute": "color",
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            },
+            {
+              "attribute": "color",
+              "value": "blue",
+              "stance": "preferred"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [
+          "color"
+        ],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 1.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "question_records": [],
+      "response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-B"
+          },
+          {
+            "parent_asin": "TOY-A"
+          }
+        ]
+      },
+      "response_valid": true,
+      "prior_simulator_reply": "For that, what matters is: blue.",
+      "simulator_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "consumed_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "reply_source": "official_customer_reply",
+      "invalid_response_probe": null,
+      "boundary_used": false,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "For that, what matters is: blue.",
+              "ask_attribute": "color",
+              "unresolved": false
+            },
+            {
+              "turn": 4,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            },
+            {
+              "attribute": "color",
+              "value": "blue",
+              "stance": "preferred"
+            }
+          ],
+          "unresolved_turns": [
+            {
+              "turn": 4,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [
+          "color"
+        ],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 1.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "next_response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-B"
+          },
+          {
+            "parent_asin": "TOY-A"
+          }
+        ]
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "browsing",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": 1,
+        "rank_after": 1
+      }
+    },
+    {
+      "fixture": {
+        "name": "unresolved_reply",
+        "distinct_scores": false,
+        "scenario": "browsing",
+        "initial_message": "I'm looking for bags, but I'm still exploring.",
+        "prior_attribute": null,
+        "inject_empty_reply": true,
+        "empty_pool": false,
+        "turn": 1,
+        "invalid_response_probe": false
+      },
+      "policy": "recommend_only",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [
+        {
+          "parent_asin": "TOY-A",
+          "score": 1.0,
+          "route_evidence": []
+        },
+        {
+          "parent_asin": "TOY-B",
+          "score": 1.0,
+          "route_evidence": []
+        }
+      ],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "question_records": [],
+      "response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "response_valid": true,
+      "prior_simulator_reply": null,
+      "simulator_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "consumed_reply": "",
+      "reply_source": "injected_empty_unlinked_control_probe",
+      "invalid_response_probe": null,
+      "boundary_used": false,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [
+            {
+              "turn": 2,
+              "message": "",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "next_response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "browsing",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": 2,
+        "rank_after": 2
+      }
+    },
+    {
+      "fixture": {
+        "name": "unresolved_reply",
+        "distinct_scores": false,
+        "scenario": "browsing",
+        "initial_message": "I'm looking for bags, but I'm still exploring.",
+        "prior_attribute": null,
+        "inject_empty_reply": true,
+        "empty_pool": false,
+        "turn": 1,
+        "invalid_response_probe": false
+      },
+      "policy": "branch_impact",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [
+        {
+          "parent_asin": "TOY-A",
+          "score": 1.0,
+          "route_evidence": []
+        },
+        {
+          "parent_asin": "TOY-B",
+          "score": 1.0,
+          "route_evidence": []
+        }
+      ],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "decision": {
+        "ask_attribute": "color",
+        "question_values": [
+          {
+            "attribute": "color",
+            "coverage": 1.0,
+            "branches": [
+              {
+                "value": "blue",
+                "impact": [
+                  2,
+                  0,
+                  0
+                ]
+              },
+              {
+                "value": "red",
+                "impact": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "value": null,
+                "impact": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "mean_impact": [
+              0.6666666666666666,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "diagnostic": null
+      },
+      "question_records": [
+        {
+          "attribute": "color",
+          "coverage": 1.0,
+          "branches": [
+            {
+              "value": "blue",
+              "impact": [
+                2,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": "blue",
+                  "stance": "preferred"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 1.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                }
+              ]
+            },
+            {
+              "value": "red",
+              "impact": [
+                0,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": "red",
+                  "stance": "preferred"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 1.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                }
+              ]
+            },
+            {
+              "value": null,
+              "impact": [
+                0,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": null,
+                  "stance": "indifferent"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                }
+              ]
+            }
+          ],
+          "mean_impact": [
+            0.6666666666666666,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": "color",
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "response_valid": true,
+      "prior_simulator_reply": null,
+      "simulator_reply": "For that, what matters is: blue.",
+      "consumed_reply": "",
+      "reply_source": "injected_empty_linked_reply_parser_failure_probe",
+      "invalid_response_probe": null,
+      "boundary_used": false,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "",
+              "ask_attribute": "color",
+              "unresolved": true
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [
+            {
+              "turn": 2,
+              "message": "",
+              "ask_attribute": "color",
+              "unresolved": true
+            }
+          ],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [
+          "color"
+        ],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "next_response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "browsing",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": 2,
+        "rank_after": 2
+      }
+    },
+    {
+      "fixture": {
+        "name": "provisional_only",
+        "distinct_scores": false,
+        "scenario": "browsing",
+        "initial_message": "I'm looking for bags. A key requirement is: waterproof.",
+        "prior_attribute": null,
+        "inject_empty_reply": false,
+        "empty_pool": false,
+        "turn": 1,
+        "invalid_response_probe": false
+      },
+      "policy": "recommend_only",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [
+        {
+          "parent_asin": "TOY-A",
+          "score": 1.0,
+          "route_evidence": []
+        },
+        {
+          "parent_asin": "TOY-B",
+          "score": 1.0,
+          "route_evidence": []
+        }
+      ],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags. A key requirement is: waterproof.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            },
+            {
+              "attribute": "feature",
+              "value": "waterproof",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "provisional",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              },
+              {
+                "attribute": "feature",
+                "state": "unknown",
+                "reason": "No exact token sequence found in supported catalog fields."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "provisional",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              },
+              {
+                "attribute": "feature",
+                "state": "unknown",
+                "reason": "No exact token sequence found in supported catalog fields."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 0.5,
+            "uncertainty_penalty": 0.05,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 0.5,
+            "uncertainty_penalty": 0.05,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "question_records": [],
+      "response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "response_valid": true,
+      "prior_simulator_reply": null,
+      "simulator_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "consumed_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "reply_source": "official_customer_reply",
+      "invalid_response_probe": null,
+      "boundary_used": false,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags. A key requirement is: waterproof.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            },
+            {
+              "attribute": "feature",
+              "value": "waterproof",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [
+            {
+              "turn": 2,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "provisional",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              },
+              {
+                "attribute": "feature",
+                "state": "unknown",
+                "reason": "No exact token sequence found in supported catalog fields."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "provisional",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              },
+              {
+                "attribute": "feature",
+                "state": "unknown",
+                "reason": "No exact token sequence found in supported catalog fields."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 0.5,
+            "uncertainty_penalty": 0.05,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 0.5,
+            "uncertainty_penalty": 0.05,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "next_response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "browsing",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": 2,
+        "rank_after": 2
+      }
+    },
+    {
+      "fixture": {
+        "name": "provisional_only",
+        "distinct_scores": false,
+        "scenario": "browsing",
+        "initial_message": "I'm looking for bags. A key requirement is: waterproof.",
+        "prior_attribute": null,
+        "inject_empty_reply": false,
+        "empty_pool": false,
+        "turn": 1,
+        "invalid_response_probe": false
+      },
+      "policy": "branch_impact",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [
+        {
+          "parent_asin": "TOY-A",
+          "score": 1.0,
+          "route_evidence": []
+        },
+        {
+          "parent_asin": "TOY-B",
+          "score": 1.0,
+          "route_evidence": []
+        }
+      ],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags. A key requirement is: waterproof.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            },
+            {
+              "attribute": "feature",
+              "value": "waterproof",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "provisional",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              },
+              {
+                "attribute": "feature",
+                "state": "unknown",
+                "reason": "No exact token sequence found in supported catalog fields."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "provisional",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              },
+              {
+                "attribute": "feature",
+                "state": "unknown",
+                "reason": "No exact token sequence found in supported catalog fields."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 0.5,
+            "uncertainty_penalty": 0.05,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 0.5,
+            "uncertainty_penalty": 0.05,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "decision": {
+        "ask_attribute": "color",
+        "question_values": [
+          {
+            "attribute": "color",
+            "coverage": 1.0,
+            "branches": [
+              {
+                "value": "blue",
+                "impact": [
+                  2,
+                  0,
+                  0
+                ]
+              },
+              {
+                "value": "red",
+                "impact": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "value": null,
+                "impact": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "mean_impact": [
+              0.6666666666666666,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "diagnostic": null
+      },
+      "question_records": [
+        {
+          "attribute": "color",
+          "coverage": 1.0,
+          "branches": [
+            {
+              "value": "blue",
+              "impact": [
+                2,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "feature",
+                  "value": "waterproof",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": "blue",
+                  "stance": "preferred"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "provisional",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    },
+                    {
+                      "attribute": "feature",
+                      "state": "unknown",
+                      "reason": "No exact token sequence found in supported catalog fields."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "provisional",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    },
+                    {
+                      "attribute": "feature",
+                      "state": "unknown",
+                      "reason": "No exact token sequence found in supported catalog fields."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 0.5,
+                  "uncertainty_penalty": 0.05,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 1.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 0.5,
+                  "uncertainty_penalty": 0.05,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                }
+              ]
+            },
+            {
+              "value": "red",
+              "impact": [
+                0,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "feature",
+                  "value": "waterproof",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": "red",
+                  "stance": "preferred"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "provisional",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    },
+                    {
+                      "attribute": "feature",
+                      "state": "unknown",
+                      "reason": "No exact token sequence found in supported catalog fields."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "provisional",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    },
+                    {
+                      "attribute": "feature",
+                      "state": "unknown",
+                      "reason": "No exact token sequence found in supported catalog fields."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 0.5,
+                  "uncertainty_penalty": 0.05,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 1.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 0.5,
+                  "uncertainty_penalty": 0.05,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                }
+              ]
+            },
+            {
+              "value": null,
+              "impact": [
+                0,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "feature",
+                  "value": "waterproof",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": null,
+                  "stance": "indifferent"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "provisional",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    },
+                    {
+                      "attribute": "feature",
+                      "state": "unknown",
+                      "reason": "No exact token sequence found in supported catalog fields."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "provisional",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    },
+                    {
+                      "attribute": "feature",
+                      "state": "unknown",
+                      "reason": "No exact token sequence found in supported catalog fields."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 0.5,
+                  "uncertainty_penalty": 0.05,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 0.5,
+                  "uncertainty_penalty": 0.05,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                }
+              ]
+            }
+          ],
+          "mean_impact": [
+            0.6666666666666666,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": "color",
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "response_valid": true,
+      "prior_simulator_reply": null,
+      "simulator_reply": "For that, what matters is: blue.",
+      "consumed_reply": "For that, what matters is: blue.",
+      "reply_source": "official_customer_reply",
+      "invalid_response_probe": null,
+      "boundary_used": false,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags. A key requirement is: waterproof.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "For that, what matters is: blue.",
+              "ask_attribute": "color",
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            },
+            {
+              "attribute": "feature",
+              "value": "waterproof",
+              "stance": "required"
+            },
+            {
+              "attribute": "color",
+              "value": "blue",
+              "stance": "preferred"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [
+          "color"
+        ],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "provisional",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              },
+              {
+                "attribute": "feature",
+                "state": "unknown",
+                "reason": "No exact token sequence found in supported catalog fields."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "provisional",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              },
+              {
+                "attribute": "feature",
+                "state": "unknown",
+                "reason": "No exact token sequence found in supported catalog fields."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 0.5,
+            "uncertainty_penalty": 0.05,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 1.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 0.5,
+            "uncertainty_penalty": 0.05,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "next_response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-B"
+          },
+          {
+            "parent_asin": "TOY-A"
+          }
+        ]
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "browsing",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": 2,
+        "rank_after": 1
+      }
+    },
+    {
+      "fixture": {
+        "name": "empty_pool",
+        "distinct_scores": false,
+        "scenario": "browsing",
+        "initial_message": "I'm looking for bags, but I'm still exploring.",
+        "prior_attribute": null,
+        "inject_empty_reply": false,
+        "empty_pool": true,
+        "turn": 1,
+        "invalid_response_probe": false
+      },
+      "policy": "recommend_only",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [],
+        "retained_ids": [],
+        "ranking": []
+      },
+      "decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "question_records": [],
+      "response": {
+        "message": "No suitable match found.",
+        "ask_attribute": null,
+        "recommendations": []
+      },
+      "response_valid": true,
+      "prior_simulator_reply": null,
+      "simulator_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "consumed_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "reply_source": "official_customer_reply",
+      "invalid_response_probe": null,
+      "boundary_used": false,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [
+            {
+              "turn": 2,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [],
+        "retained_ids": [],
+        "ranking": []
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "next_response": {
+        "message": "No suitable match found.",
+        "ask_attribute": null,
+        "recommendations": []
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "browsing",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": null,
+        "rank_after": null
+      }
+    },
+    {
+      "fixture": {
+        "name": "empty_pool",
+        "distinct_scores": false,
+        "scenario": "browsing",
+        "initial_message": "I'm looking for bags, but I'm still exploring.",
+        "prior_attribute": null,
+        "inject_empty_reply": false,
+        "empty_pool": true,
+        "turn": 1,
+        "invalid_response_probe": false
+      },
+      "policy": "branch_impact",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [],
+        "retained_ids": [],
+        "ranking": []
+      },
+      "decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": "No suitable match; investigate the empty retained pool."
+      },
+      "question_records": [],
+      "response": {
+        "message": "No suitable match found.",
+        "ask_attribute": null,
+        "recommendations": []
+      },
+      "response_valid": true,
+      "prior_simulator_reply": null,
+      "simulator_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "consumed_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "reply_source": "official_customer_reply",
+      "invalid_response_probe": null,
+      "boundary_used": false,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [
+            {
+              "turn": 2,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [],
+        "retained_ids": [],
+        "ranking": []
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": "No suitable match; investigate the empty retained pool."
+      },
+      "next_response": {
+        "message": "No suitable match found.",
+        "ask_attribute": null,
+        "recommendations": []
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "browsing",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": null,
+        "rank_after": null
+      }
+    },
+    {
+      "fixture": {
+        "name": "final_turn",
+        "distinct_scores": false,
+        "scenario": "browsing",
+        "initial_message": "I'm looking for bags, but I'm still exploring.",
+        "prior_attribute": null,
+        "inject_empty_reply": false,
+        "empty_pool": false,
+        "turn": 10,
+        "invalid_response_probe": false
+      },
+      "policy": "recommend_only",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [
+        {
+          "parent_asin": "TOY-A",
+          "score": 1.0,
+          "route_evidence": []
+        },
+        {
+          "parent_asin": "TOY-B",
+          "score": 1.0,
+          "route_evidence": []
+        }
+      ],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "question_records": [],
+      "response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "response_valid": true,
+      "prior_simulator_reply": null,
+      "simulator_reply": null,
+      "consumed_reply": null,
+      "reply_source": "not_consumed_final_turn",
+      "invalid_response_probe": null,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "next_response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "browsing",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": 2,
+        "rank_after": 2
+      }
+    },
+    {
+      "fixture": {
+        "name": "final_turn",
+        "distinct_scores": false,
+        "scenario": "browsing",
+        "initial_message": "I'm looking for bags, but I'm still exploring.",
+        "prior_attribute": null,
+        "inject_empty_reply": false,
+        "empty_pool": false,
+        "turn": 10,
+        "invalid_response_probe": false
+      },
+      "policy": "branch_impact",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [
+        {
+          "parent_asin": "TOY-A",
+          "score": 1.0,
+          "route_evidence": []
+        },
+        {
+          "parent_asin": "TOY-B",
+          "score": 1.0,
+          "route_evidence": []
+        }
+      ],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "question_records": [],
+      "response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "response_valid": true,
+      "prior_simulator_reply": null,
+      "simulator_reply": null,
+      "consumed_reply": null,
+      "reply_source": "not_consumed_final_turn",
+      "invalid_response_probe": null,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "next_response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "browsing",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": 2,
+        "rank_after": 2
+      }
+    },
+    {
+      "fixture": {
+        "name": "invalid_response",
+        "distinct_scores": false,
+        "scenario": "browsing",
+        "initial_message": "I'm looking for bags, but I'm still exploring.",
+        "prior_attribute": null,
+        "inject_empty_reply": false,
+        "empty_pool": false,
+        "turn": 1,
+        "invalid_response_probe": true
+      },
+      "policy": "recommend_only",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [
+        {
+          "parent_asin": "TOY-A",
+          "score": 1.0,
+          "route_evidence": []
+        },
+        {
+          "parent_asin": "TOY-B",
+          "score": 1.0,
+          "route_evidence": []
+        }
+      ],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "question_records": [],
+      "response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "response_valid": true,
+      "prior_simulator_reply": null,
+      "simulator_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "consumed_reply": "Those options are not quite right yet. Ask me about one specific attribute.",
+      "reply_source": "official_customer_reply",
+      "invalid_response_probe": {
+        "label": "deliberately_invalid_response",
+        "response": {
+          "message": "Here are some possible options.",
+          "ask_attribute": null,
+          "recommendations": [
+            {
+              "parent_asin": "NOT-IN-TOY-CATALOG"
+            }
+          ]
+        },
+        "valid": false,
+        "caught_error": "Invalid response: parent_asin must be a nonempty catalog identity; investigate and rerun."
+      },
+      "boundary_used": false,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [
+            {
+              "turn": 2,
+              "message": "Those options are not quite right yet. Ask me about one specific attribute.",
+              "ask_attribute": null,
+              "unresolved": true
+            }
+          ],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "next_response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "browsing",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": 2,
+        "rank_after": 2
+      }
+    },
+    {
+      "fixture": {
+        "name": "invalid_response",
+        "distinct_scores": false,
+        "scenario": "browsing",
+        "initial_message": "I'm looking for bags, but I'm still exploring.",
+        "prior_attribute": null,
+        "inject_empty_reply": false,
+        "empty_pool": false,
+        "turn": 1,
+        "invalid_response_probe": true
+      },
+      "policy": "branch_impact",
+      "catalog": {
+        "TOY-A": {
+          "title": "bags",
+          "features": [
+            "red"
+          ],
+          "details": {},
+          "rating_number": 0
+        },
+        "TOY-B": {
+          "title": "bags",
+          "features": [
+            "blue"
+          ],
+          "details": {},
+          "rating_number": 0
+        }
+      },
+      "candidate_pool": [
+        {
+          "parent_asin": "TOY-A",
+          "score": 1.0,
+          "route_evidence": []
+        },
+        {
+          "parent_asin": "TOY-B",
+          "score": 1.0,
+          "route_evidence": []
+        }
+      ],
+      "before": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "decision": {
+        "ask_attribute": "color",
+        "question_values": [
+          {
+            "attribute": "color",
+            "coverage": 1.0,
+            "branches": [
+              {
+                "value": "blue",
+                "impact": [
+                  2,
+                  0,
+                  0
+                ]
+              },
+              {
+                "value": "red",
+                "impact": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "value": null,
+                "impact": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "mean_impact": [
+              0.6666666666666666,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "diagnostic": null
+      },
+      "question_records": [
+        {
+          "attribute": "color",
+          "coverage": 1.0,
+          "branches": [
+            {
+              "value": "blue",
+              "impact": [
+                2,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": "blue",
+                  "stance": "preferred"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 1.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                }
+              ]
+            },
+            {
+              "value": "red",
+              "impact": [
+                0,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": "red",
+                  "stance": "preferred"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 1.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                }
+              ]
+            },
+            {
+              "value": null,
+              "impact": [
+                0,
+                0,
+                0
+              ],
+              "claims": [
+                {
+                  "attribute": "category",
+                  "value": "bags",
+                  "stance": "required"
+                },
+                {
+                  "attribute": "color",
+                  "value": null,
+                  "stance": "indifferent"
+                }
+              ],
+              "assessments": [
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-A",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                },
+                {
+                  "candidate": {
+                    "parent_asin": "TOY-B",
+                    "score": 1.0,
+                    "route_evidence": []
+                  },
+                  "status": "confirmed",
+                  "assessments": [
+                    {
+                      "attribute": "category",
+                      "state": "confirmed_match",
+                      "reason": "Exact token sequence found in catalog field 'title'."
+                    }
+                  ]
+                }
+              ],
+              "retained_ids": [
+                "TOY-A",
+                "TOY-B"
+              ],
+              "ranking": [
+                {
+                  "parent_asin": "TOY-A",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                },
+                {
+                  "parent_asin": "TOY-B",
+                  "direct_relevance": 1.0,
+                  "uncertainty_penalty": 0,
+                  "retrieval_evidence": 1.0,
+                  "soft_preference": 0.0,
+                  "popularity": 0
+                }
+              ]
+            }
+          ],
+          "mean_impact": [
+            0.6666666666666666,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": "color",
+        "recommendations": [
+          {
+            "parent_asin": "TOY-A"
+          },
+          {
+            "parent_asin": "TOY-B"
+          }
+        ]
+      },
+      "response_valid": true,
+      "prior_simulator_reply": null,
+      "simulator_reply": "For that, what matters is: blue.",
+      "consumed_reply": "For that, what matters is: blue.",
+      "reply_source": "official_customer_reply",
+      "invalid_response_probe": {
+        "label": "deliberately_invalid_response",
+        "response": {
+          "message": "Here are some possible options.",
+          "ask_attribute": "color",
+          "recommendations": [
+            {
+              "parent_asin": "NOT-IN-TOY-CATALOG"
+            }
+          ]
+        },
+        "valid": false,
+        "caught_error": "Invalid response: parent_asin must be a nonempty catalog identity; investigate and rerun."
+      },
+      "boundary_used": false,
+      "after": {
+        "state": {
+          "turns": [
+            {
+              "turn": 1,
+              "message": "I'm looking for bags, but I'm still exploring.",
+              "ask_attribute": null,
+              "unresolved": false
+            },
+            {
+              "turn": 2,
+              "message": "For that, what matters is: blue.",
+              "ask_attribute": "color",
+              "unresolved": false
+            }
+          ],
+          "active_claims": [
+            {
+              "attribute": "category",
+              "value": "bags",
+              "stance": "required"
+            },
+            {
+              "attribute": "color",
+              "value": "blue",
+              "stance": "preferred"
+            }
+          ],
+          "unresolved_turns": [],
+          "pending_ask_attribute": null
+        },
+        "already_asked": [
+          "color"
+        ],
+        "assessments": [
+          {
+            "candidate": {
+              "parent_asin": "TOY-A",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          },
+          {
+            "candidate": {
+              "parent_asin": "TOY-B",
+              "score": 1.0,
+              "route_evidence": []
+            },
+            "status": "confirmed",
+            "assessments": [
+              {
+                "attribute": "category",
+                "state": "confirmed_match",
+                "reason": "Exact token sequence found in catalog field 'title'."
+              }
+            ]
+          }
+        ],
+        "retained_ids": [
+          "TOY-A",
+          "TOY-B"
+        ],
+        "ranking": [
+          {
+            "parent_asin": "TOY-B",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 1.0,
+            "popularity": 0
+          },
+          {
+            "parent_asin": "TOY-A",
+            "direct_relevance": 1.0,
+            "uncertainty_penalty": 0,
+            "retrieval_evidence": 1.0,
+            "soft_preference": 0.0,
+            "popularity": 0
+          }
+        ]
+      },
+      "next_decision": {
+        "ask_attribute": null,
+        "question_values": [],
+        "diagnostic": null
+      },
+      "next_response": {
+        "message": "Here are some possible options.",
+        "ask_attribute": null,
+        "recommendations": [
+          {
+            "parent_asin": "TOY-B"
+          },
+          {
+            "parent_asin": "TOY-A"
+          }
+        ]
+      },
+      "next_response_valid": true,
+      "simulator_setup": {
+        "scenario_type": "browsing",
+        "intent_card": {
+          "hard_constraints": [],
+          "soft_preferences": [
+            "blue"
+          ]
+        }
+      },
+      "target_annotation": {
+        "parent_asin": "TOY-B",
+        "rank_before": 2,
+        "rank_after": 1
+      }
+    }
+  ]
+}
