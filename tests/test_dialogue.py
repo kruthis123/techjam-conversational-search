@@ -1,15 +1,19 @@
 from __future__ import annotations
 
 from copy import deepcopy
+import random
 import unittest
 from unittest.mock import patch
 
 from starter.constraint_comparison import assess_candidate_constraints
-from starter.dialogue import asked_attributes, select_question
-from starter.eligibility import AssessmentState, EligibilityStatus
+from starter.dialogue import (
+    LIGHT_UNCERTAINTY, BranchImpact, DialogueDecision, QuestionValue,
+    asked_attributes, select_question,
+)
+from starter.eligibility import AssessmentState, EligibilityStatus, partition_candidate_eligibility
 from starter.fusion import FusedCandidate
-from starter.intent import ObservedClaim
-from starter.ranking import build_ranking_records
+from starter.intent import ObservedClaim, _classify
+from starter.ranking import UNCERTAIN_STATES, build_ranking_records, order_ranking_records
 from starter.session_state import SessionState, TurnRecord
 
 
@@ -22,6 +26,114 @@ def retained_pool(catalog, claims=(), scores=None):
         )
         for index, (asin, record) in enumerate(catalog.items())
     )
+
+
+def _top_ten(
+    retained: Sequence[EligibilityResult],
+    catalog: Mapping[str, dict[str, object]],
+    claims: Sequence[ObservedClaim],
+) -> tuple[str, ...]:
+    records = build_ranking_records(retained, catalog, claims, LIGHT_UNCERTAINTY)
+    return tuple(record.parent_asin for record in order_ranking_records(records)[:10])
+
+
+def _uncertainty(results: Sequence[EligibilityResult]) -> int:
+    return sum(
+        assessment.state in UNCERTAIN_STATES
+        for result in results
+        for assessment in result.assessments
+    )
+
+
+def reference_select_question(
+    retained: Sequence[EligibilityResult],
+    catalog: Mapping[str, dict[str, object]],
+    claims: Sequence[ObservedClaim],
+    already_asked: set[str],
+    turn: int,
+) -> DialogueDecision:
+    """Compare equal-weight raw-catalog reply branches on one retained pool.
+
+    Impact counts changed top-ten slots, changed eligibility statuses, then
+    reductions in uncertain hard assessments. These are proxies, not predicted
+    target gains. Preferred replies normally affect only ranking under M4.
+    """
+    if not retained:
+        return DialogueDecision(None, diagnostic="No suitable match; investigate the empty retained pool.")
+    if turn >= 10:
+        return DialogueDecision(None)
+
+    established = {
+        claim.attribute for claim in claims
+        if claim.stance not in {"inferred", "unresolved", "unknown"}
+    }
+    values_by_attribute: dict[str, set[str]] = {}
+    covered_by_attribute: dict[str, set[str]] = {}
+    for result in retained:
+        asin = result.candidate.parent_asin
+        record = catalog[asin]
+        # Preserve whole feature strings and detail entries; do not select
+        # hidden-card slots or derive values from titles or target labels.
+        values = list(record.get("features") or [])
+        values.extend(
+            f"{key}: {value}" for key, value in (record.get("details") or {}).items()
+        )
+        for value in values:
+            if not value.strip():
+                continue
+            attribute = _classify(value)
+            if attribute in established or attribute in already_asked:
+                continue
+            values_by_attribute.setdefault(attribute, set()).add(value)
+            covered_by_attribute.setdefault(attribute, set()).add(asin)
+
+    baseline_top = _top_ten(retained, catalog, claims)
+    baseline_uncertainty = _uncertainty(retained)
+    questions = []
+    for attribute, values in sorted(values_by_attribute.items()):
+        if len(values) < 2:
+            continue
+        branches = []
+        for value in (*sorted(values), None):
+            reply = ObservedClaim(
+                attribute, value, "indifferent" if value is None else "preferred"
+            )
+            branch_claims = tuple(
+                claim for claim in claims if claim.attribute != attribute
+            ) + (reply,)
+            assessed = tuple(
+                assess_candidate_constraints(
+                    result.candidate, catalog[result.candidate.parent_asin], branch_claims
+                )
+                for result in retained
+            )
+            branch_retained, _ = partition_candidate_eligibility(assessed)
+            branch_top = _top_ten(branch_retained, catalog, branch_claims)
+            changed_positions = sum(
+                (baseline_top[index] if index < len(baseline_top) else None)
+                != (branch_top[index] if index < len(branch_top) else None)
+                for index in range(max(len(baseline_top), len(branch_top)))
+            )
+            branches.append(BranchImpact(value, (
+                changed_positions,
+                sum(before.status != after.status for before, after in zip(retained, assessed)),
+                baseline_uncertainty - _uncertainty(assessed),
+            )))
+        mean = tuple(
+            sum(branch.impact[index] for branch in branches) / len(branches)
+            for index in range(3)
+        )
+        questions.append(QuestionValue(
+            attribute,
+            len(covered_by_attribute[attribute]) / len(retained),
+            tuple(branches),
+            mean,
+        ))
+
+    # Alphabetical iteration preserves the attribute-name tie break.
+    best = max(questions, key=lambda question: question.mean_impact, default=None)
+    selected = best.attribute if best and best.mean_impact > (0, 0, 0) else None
+    return DialogueDecision(selected, tuple(questions))
 
 
 class SelectQuestionTest(unittest.TestCase):
@@ -128,20 +240,125 @@ class SelectQuestionTest(unittest.TestCase):
             select_question(self.retained, self.catalog, claims, set(), 1)
 
         self.assertEqual((self.catalog, claims, self.retained), original)
-        # Six branches, each assessing exactly the original three candidates.
-        self.assertEqual(assess.call_count, 18)
-        for offset in range(0, assess.call_count, 3):
-            calls = assess.call_args_list[offset:offset + 3]
-            self.assertEqual(tuple(call.args[0] for call in calls), tuple(result.candidate for result in self.retained))
-        self.assertEqual(rank.call_count, 7)  # Baseline plus six branches.
-        for call in rank.call_args_list:
-            policy = call.args[3]
-            self.assertEqual(policy.cap, 0.10)
-            self.assertEqual(policy.penalty_by_state[AssessmentState.INFERRED], 0.02)
-            for state in (AssessmentState.UNKNOWN, AssessmentState.AMBIGUOUS, AssessmentState.UNRESOLVED):
-                self.assertEqual(policy.penalty_by_state[state], 0.05)
-        color_claims = assess.call_args_list[0].args[2]
-        self.assertEqual(color_claims, (ObservedClaim("color", "blue", "preferred"),))
+        # Hard assessments and ranking are independent of the six replies.
+        self.assertEqual(assess.call_count, len(self.retained))
+        self.assertEqual(rank.call_count, 1)
+        self.assertEqual(rank.call_args.args[3], LIGHT_UNCERTAINTY)
+        self.assertEqual(
+            tuple(call.args[0] for call in assess.call_args_list),
+            tuple(result.candidate for result in self.retained),
+        )
+        self.assertEqual(
+            select_question(self.retained, self.catalog, claims, set(), 1),
+            reference_select_question(self.retained, self.catalog, claims, set(), 1),
+        )
+
+    def test_complete_decisions_and_ranking_records_match_original(self):
+        rng = random.Random(36)
+        for case in range(80):
+            catalog = {}
+            for index in range(rng.randrange(2, 22)):
+                catalog[f"P{index:02}"] = {
+                    "parent_asin": f"P{index:02}",
+                    "title": rng.choice(["shoes", "bag", None]),
+                    "features": rng.sample(["red", "blue", "cotton", "nylon", "under $30", "up to $50"], rng.randrange(5)),
+                    "details": rng.choice([{}, {"Style": "casual"}, {"Style": "formal"}]),
+                    "price": rng.choice([None, 20, 40]),
+                    "rating_number": rng.randrange(5),
+                }
+            # Include ordered fractions such as 1/3 and 1/7, empty values,
+            # required budgets, and non-established claims eligible for replacement.
+            claims = (
+                ObservedClaim("category", rng.choice(["shoes", "bag", None]), "required"),
+                ObservedClaim("budget", "under $50", rng.choice(["required", "unknown", "preferred"])),
+                ObservedClaim("color", rng.choice(["red", None]), rng.choice(["unknown", "inferred", "unresolved", "indifferent"])),
+                ObservedClaim("feature", "red blue cotton", "preferred"),
+                ObservedClaim("other", "red blue cotton nylon shoes bag casual", "preferred"),
+                ObservedClaim("size", None, "preferred"),
+            )
+            pool, _ = partition_candidate_eligibility(retained_pool(
+                catalog, claims, [rng.choice([1.0, 1.0, 2.0]) for _ in catalog],
+            ))
+            asked = rng.choice([set(), {"material"}, {"color", "style"}])
+            turn = rng.choice([1, 3, 9, 10])
+            with self.subTest(case=case):
+                with patch("tests.test_dialogue.order_ranking_records", wraps=order_ranking_records) as reference_order:
+                    expected = reference_select_question(pool, catalog, claims, asked, turn)
+                with patch("starter.dialogue.order_ranking_records", wraps=order_ranking_records) as optimized_order:
+                    actual = select_question(pool, catalog, claims, asked, turn)
+                self.assertEqual(actual, expected)
+                reference_calls = reference_order.call_args_list
+                optimized_calls = optimized_order.call_args_list
+                if optimized_calls:
+                    self.assertEqual(optimized_calls[0].args[0], reference_calls[0].args[0])
+                # Normal-path records retain exact floats and order within the
+                # invariant prefix. The fast path emits no branch ranking calls.
+                if len(optimized_calls) > 1:
+                    self.assertEqual(len(optimized_calls), len(reference_calls))
+                    for actual_call, expected_call in zip(optimized_calls[1:], reference_calls[1:]):
+                        expected_records = {record.parent_asin: record for record in expected_call.args[0]}
+                        for record in actual_call.args[0]:
+                            self.assertEqual(record, expected_records[record.parent_asin])
+
+    def test_unique_top_keys_skip_soft_scoring_with_secondary_impacts(self):
+        catalog = {
+            f"P{index:02}": {"features": ["red" if index % 2 else "blue"], "rating_number": 0}
+            for index in range(13)
+        }
+        # Ties below the boundary do not affect unique top-ten positions.
+        scores = list(range(30, 20, -1)) + [1.0] * 3
+        pool = retained_pool(catalog, scores=scores)
+        for claims in ((), (ObservedClaim("feature", None, "required"),)):
+            with self.subTest(claims=claims):
+                expected = reference_select_question(pool, catalog, claims, set(), 1)
+                with (
+                    patch("starter.dialogue.replace") as score_branch,
+                    patch("starter.dialogue.order_ranking_records", wraps=order_ranking_records) as order,
+                ):
+                    actual = select_question(pool, catalog, claims, set(), 1)
+                self.assertEqual(actual, expected)
+                score_branch.assert_not_called()
+                self.assertEqual(order.call_count, 2 if claims else 1)
+                self.assertEqual(len(actual.question_values[0].branches), 3)
+                self.assertEqual(actual.question_values[0].mean_impact, (0, 13, -13) if claims else (0, 0, 0))
+
+    def test_tenth_eleventh_tie_scores_entire_exact_prefix(self):
+        catalog = {
+            f"P{index:02}": {"features": ["red" if index == 10 else "blue"], "rating_number": 0}
+            for index in range(15)
+        }
+        scores = list(range(20, 11, -1)) + [5.0, 5.0] + [1.0] * 4
+        pool = retained_pool(catalog, scores=scores)
+        expected = reference_select_question(pool, catalog, (), set(), 1)
+        from dataclasses import replace
+        with (
+            patch("starter.dialogue.replace", wraps=replace) as score_branch,
+            patch("starter.dialogue.order_ranking_records", wraps=order_ranking_records) as order,
+        ):
+            actual = select_question(pool, catalog, (), set(), 1)
+        self.assertEqual(actual, expected)
+        self.assertEqual(actual.question_values[0].branches[1].value, "red")
+        self.assertEqual(actual.question_values[0].branches[1].impact, (1, 0, 0))
+        self.assertEqual(score_branch.call_count, 11 * 3)
+        for call in order.call_args_list[1:]:
+            self.assertEqual({record.parent_asin for record in call.args[0]}, {f"P{i:02}" for i in range(11)})
+
+    def test_product_and_branch_tokens_are_reused(self):
+        from starter.constraint_comparison import _tokens
+
+        catalog = {
+            f"P{index:02}": {"title": f"unique product {index}",
+                            "features": [f"red shade {index}"], "rating_number": 0}
+            for index in range(15)
+        }
+        pool = retained_pool(catalog)
+        with patch("starter.dialogue._tokens", wraps=_tokens) as tokenize:
+            actual = select_question(pool, catalog, (), set(), 1)
+        self.assertEqual(actual, reference_select_question(pool, catalog, (), set(), 1))
+        arguments = [call.args[0] for call in tokenize.call_args_list]
+        for record in catalog.values():
+            self.assertEqual(arguments.count(record["title"]), 1)
+            self.assertEqual(arguments.count(record["features"][0]), 1)
 
     def test_raw_classifier_does_not_split_or_reclassify_hidden_slots(self):
         catalog = {

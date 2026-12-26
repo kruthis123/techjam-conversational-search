@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from collections import Counter
+from dataclasses import dataclass, replace
 from typing import Mapping, Sequence
 
-from starter.constraint_comparison import assess_candidate_constraints
+from starter.constraint_comparison import SEARCH_FIELDS, _tokens, assess_candidate_constraints
 from starter.eligibility import (
     AssessmentState,
     EligibilityResult,
@@ -63,15 +64,6 @@ def asked_attributes(state: SessionState) -> set[str]:
     }
 
 
-def _top_ten(
-    retained: Sequence[EligibilityResult],
-    catalog: Mapping[str, dict[str, object]],
-    claims: Sequence[ObservedClaim],
-) -> tuple[str, ...]:
-    records = build_ranking_records(retained, catalog, claims, LIGHT_UNCERTAINTY)
-    return tuple(record.parent_asin for record in order_ranking_records(records)[:10])
-
-
 def _uncertainty(results: Sequence[EligibilityResult]) -> int:
     return sum(
         assessment.state in UNCERTAIN_STATES
@@ -122,28 +114,70 @@ def select_question(
             values_by_attribute.setdefault(attribute, set()).add(value)
             covered_by_attribute.setdefault(attribute, set()).add(asin)
 
-    baseline_top = _top_ten(retained, catalog, claims)
+    catalog_tokens = {
+        result.candidate.parent_asin: {
+            token for field in SEARCH_FIELDS
+            for token in _tokens(catalog[result.candidate.parent_asin].get(field))
+        }
+        for result in retained
+    }
+    records = build_ranking_records(
+        retained, catalog, claims, LIGHT_UNCERTAINTY,
+        catalog_tokens_by_asin=catalog_tokens,
+    )
+    baseline_ordered = order_ranking_records(records)
+    baseline_top = tuple(record.parent_asin for record in baseline_ordered[:10])
     baseline_uncertainty = _uncertainty(retained)
+    # Branches replace only non-required claims, so all hard evidence is fixed.
+    assessed = tuple(
+        assess_candidate_constraints(result.candidate, catalog[result.candidate.parent_asin], claims)
+        for result in retained
+    )
+    branch_retained, _ = partition_candidate_eligibility(assessed)
+    branch_records = records if assessed == tuple(retained) else build_ranking_records(
+        branch_retained, catalog, claims, LIGHT_UNCERTAINTY,
+        catalog_tokens_by_asin=catalog_tokens,
+    )
+    branch_ordered = baseline_ordered if branch_records is records else order_ranking_records(branch_records)
+    fixed_top = tuple(record.parent_asin for record in branch_ordered[:10])
+
+    def higher_priority_key(record):
+        return (record.direct_relevance - record.uncertainty_penalty, record.retrieval_evidence)
+
+    key_counts = Counter(higher_priority_key(record) for record in branch_records)
+    fixed_positions = all(key_counts[higher_priority_key(record)] == 1 for record in branch_ordered[:10])
+    # Include every boundary tie: even rank eleven may enter after a soft reply.
+    prefix = branch_ordered
+    if branch_ordered:
+        boundary_key = higher_priority_key(branch_ordered[:10][-1])
+        prefix = tuple(record for record in branch_ordered if higher_priority_key(record) >= boundary_key)
+    changed_statuses = sum(before.status != after.status for before, after in zip(retained, assessed))
+    uncertainty_reduction = baseline_uncertainty - _uncertainty(assessed)
+    preferred_tokens = tuple(
+        set(_tokens(claim.value)) for claim in claims
+        if claim.stance == "preferred" and claim.attribute != "budget"
+    )
+    preferred_tokens = tuple(tokens for tokens in preferred_tokens if tokens)
     questions = []
     for attribute, values in sorted(values_by_attribute.items()):
         if len(values) < 2:
             continue
         branches = []
         for value in (*sorted(values), None):
-            reply = ObservedClaim(
-                attribute, value, "indifferent" if value is None else "preferred"
-            )
-            branch_claims = tuple(
-                claim for claim in claims if claim.attribute != attribute
-            ) + (reply,)
-            assessed = tuple(
-                assess_candidate_constraints(
-                    result.candidate, catalog[result.candidate.parent_asin], branch_claims
-                )
-                for result in retained
-            )
-            branch_retained, _ = partition_candidate_eligibility(assessed)
-            branch_top = _top_ten(branch_retained, catalog, branch_claims)
+            branch_top = fixed_top
+            if not fixed_positions:
+                tokens = set(_tokens(value)) if attribute != "budget" else set()
+                # Preserve M5's score order and sum exactly; adding to a cached sum
+                # can round differently. Budget and empty token sets do not count.
+                branch_tokens = preferred_tokens + ((tokens,) if tokens else ())
+                ranked = []
+                for record in prefix:
+                    product_tokens = catalog_tokens[record.parent_asin]
+                    scores = [len(tokens & product_tokens) / len(tokens) for tokens in branch_tokens]
+                    ranked.append(replace(
+                        record, soft_preference=sum(scores) / len(scores) if scores else 0.0,
+                    ))
+                branch_top = tuple(record.parent_asin for record in order_ranking_records(ranked)[:10])
             changed_positions = sum(
                 (baseline_top[index] if index < len(baseline_top) else None)
                 != (branch_top[index] if index < len(branch_top) else None)
@@ -151,8 +185,8 @@ def select_question(
             )
             branches.append(BranchImpact(value, (
                 changed_positions,
-                sum(before.status != after.status for before, after in zip(retained, assessed)),
-                baseline_uncertainty - _uncertainty(assessed),
+                changed_statuses,
+                uncertainty_reduction,
             )))
         mean = tuple(
             sum(branch.impact[index] for branch in branches) / len(branches)

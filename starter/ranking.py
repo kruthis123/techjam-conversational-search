@@ -49,6 +49,8 @@ def build_ranking_records(
     catalog: Mapping[str, dict[str, object]],
     claims: Sequence[ObservedClaim],
     uncertainty_policy: UncertaintyPolicy,
+    *,
+    catalog_tokens_by_asin: Mapping[str, set[str]] | None = None,
 ) -> tuple[RankingRecord, ...]:
     """Build one explicit ranking record per retained candidate."""
     if not retained:
@@ -69,11 +71,14 @@ def build_ranking_records(
 
     for result in retained:
         raw_record = catalog[result.candidate.parent_asin]
-        catalog_tokens = {
-            token
-            for field in SEARCH_FIELDS
-            for token in _tokens(raw_record.get(field))
-        }
+        if catalog_tokens_by_asin is None:
+            catalog_tokens = {
+                token
+                for field in SEARCH_FIELDS
+                for token in _tokens(raw_record.get(field))
+            }
+        else:
+            catalog_tokens = catalog_tokens_by_asin[result.candidate.parent_asin]
         uncertainty_penalty = min(
             sum(
                 uncertainty_policy.penalty_by_state[assessment.state]

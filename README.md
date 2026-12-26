@@ -12,7 +12,29 @@ evidence.
 
 The original hackathon submission was not completed. In the current rebuild, the learning and architecture
 phases are complete, and implementation has progressed through catalog representation, conversational intent
-state, retrieval baselines, candidate fusion, and eligibility checks.
+state, retrieval baselines, candidate fusion, eligibility, ranking, and dialogue. The fixed integrated
+Agent (TASK-034) and M7 tuning runner/handoff (TASK-035) are independently reviewed and verified;
+M7 is complete. Both tuning repeats produced identical behavior and 47 hits in 160 sessions.
+This is the accepted reference for future comparisons. The holdout remains untouched.
+
+## Current setup and M7 experiment
+
+The rebuild requires Python 3.12 and the dependencies in `pyproject.toml`/`uv.lock`:
+
+```bash
+uv sync --python 3.12
+```
+
+The user runs the fixed tuning experiment from the repository root:
+
+```bash
+env -u VIRTUAL_ENV UV_CACHE_DIR=/private/tmp/techjam-status-uv-cache uv run --python 3.12 python -m experiments.m7_evaluate_agent --catalog data/catalog.jsonl --output tmp/m7-end-to-end.json
+```
+
+The command uses the already prepared canonical tuning file and split manifest, defaults to two repeats,
+and leaves protected holdout records untouched. Read the [M7 experiment guide](docs/experiments/M7-end-to-end-experiment.md)
+for prerequisites, guardrails, report interpretation, measurement limits and the user-owned decision.
+The historical starter setup/results below the separator describe the original release.
 
 ## AI Use Declaration
 

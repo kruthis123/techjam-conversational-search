@@ -440,6 +440,16 @@ Trace fixed dialogue states and simulator-permitted replies through eligibility 
 
 ## M7 — Fixed end-to-end agent and diagnostics
 
+### Status
+
+Complete. The user accepted the reproducible baseline on 2026-12-26. TASK-034 through
+TASK-036 passed review and verification; all 172 tests pass. On `2026-12-06`,
+the primary completed the user-authorized rerun after fixing repeated computation
+without changing policy. Both 160-session tuning repeats passed validity and
+exact behavioral/outcome repeatability; results are in `tmp/m7-end-to-end.json`.
+The [experiment guide](experiments/M7-end-to-end-experiment.md) records metrics,
+timings, report digest and the decision to isolate dialogue policy next.
+
 ### Outcome
 
 The accepted capabilities execute as one fixed per-turn pipeline with rebuilt search state and enough stage evidence to attribute misses offline.

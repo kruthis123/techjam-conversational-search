@@ -1,78 +1,43 @@
 from __future__ import annotations
 
-import json
-import re
-import sqlite3
+from dataclasses import asdict
 from pathlib import Path
+from time import perf_counter
 
-
-TOKEN_RE = re.compile(r"[a-z0-9]+", re.IGNORECASE)
-STOPWORDS = {
-    "a", "an", "and", "are", "as", "at", "be", "but", "by", "for", "from",
-    "i", "in", "is", "it", "me", "my", "of", "on", "or", "please", "some",
-    "that", "the", "this", "to", "want", "with", "would", "you", "looking",
-}
-
-
-def _text(value: object) -> str:
-    if value is None:
-        return ""
-    if isinstance(value, dict):
-        return " ".join(f"{key} {item}" for key, item in value.items())
-    if isinstance(value, list):
-        return " ".join(str(item) for item in value)
-    return str(value)
-
-
-def _terms(text: str) -> list[str]:
-    return [
-        token.lower()
-        for token in TOKEN_RE.findall(text)
-        if len(token) > 1 and token.lower() not in STOPWORDS
-    ]
+from starter.catalog import load_catalog
+from starter.constraint_comparison import assess_candidate_constraints
+from starter.dense_retrieval import DenseRetriever
+from starter.dialogue import LIGHT_UNCERTAINTY, asked_attributes, select_question
+from starter.eligibility import partition_candidate_eligibility
+from starter.facet_retrieval import FacetRetriever
+from starter.fusion import apply_candidate_budget, fuse_candidates
+from starter.lexical_retrieval import LexicalRetriever
+from starter.ranking import build_ranking_records, order_ranking_records
+from starter.response import assemble_response
+from starter.retrieval import build_retrieval_query
+from starter.session_state import SessionStateStore
 
 
 class Agent:
-    """Editable weak baseline: stateless BM25 retrieval with no LLM dependency."""
+    """Fixed M1–M6 coordinator with label-free diagnostics[session_id].
+
+    Stage timings include computation and diagnostic serialization overhead.
+    """
 
     def __init__(self, catalog_path: str | Path = "data/catalog.jsonl") -> None:
-        self.catalog_path = Path(catalog_path)
-        self.connection = sqlite3.connect(":memory:")
-        self._sessions: set[str] = set()
-        self._build_index()
-
-    def _build_index(self) -> None:
-        cursor = self.connection.cursor()
-        cursor.execute(
-            "CREATE VIRTUAL TABLE products USING fts5("
-            "parent_asin UNINDEXED, title, categories, features, details, store, description, "
-            "tokenize='unicode61 remove_diacritics 2')"
-        )
-        batch: list[tuple[str, str, str, str, str, str, str]] = []
-        with self.catalog_path.open(encoding="utf-8") as handle:
-            for line in handle:
-                product = json.loads(line)
-                batch.append(
-                    (
-                        str(product["parent_asin"]),
-                        _text(product.get("title")),
-                        _text(product.get("categories")),
-                        _text(product.get("features")),
-                        _text(product.get("details")),
-                        _text(product.get("store")),
-                        _text(product.get("description")),
-                    )
-                )
-                if len(batch) >= 1000:
-                    cursor.executemany("INSERT INTO products VALUES (?, ?, ?, ?, ?, ?, ?)", batch)
-                    batch.clear()
-        if batch:
-            cursor.executemany("INSERT INTO products VALUES (?, ?, ?, ?, ?, ?, ?)", batch)
-        self.connection.commit()
+        self.catalog = load_catalog(catalog_path)
+        self.routes = {
+            "lexical": LexicalRetriever(self.catalog),
+            "facet": FacetRetriever(self.catalog),
+            "svd_256": DenseRetriever(self.catalog, dimensions=256),
+        }
+        self.sessions = SessionStateStore()
+        self.diagnostics: dict[str, list[dict]] = {}
 
     def reset(self, session_id: str, user_profile: dict) -> None:
-        # The profile is anonymized and may be used for personalization.
-        self._sessions.add(session_id)
+        # Personalization is deferred; profile never enters intent or search.
+        self.sessions.reset(session_id)
+        self.diagnostics[session_id] = []
 
     def respond(
         self,
@@ -81,22 +46,90 @@ class Agent:
         turn: int,
         top_k: int,
     ) -> dict:
-        if session_id not in self._sessions:
+        if session_id not in self.diagnostics:
             raise RuntimeError("reset must be called before respond")
-        unique_terms = list(dict.fromkeys(_terms(user_message)))[:40]
-        expression = " OR ".join(f'"{term}"' for term in unique_terms)
-        if not expression:
-            recommendations: list[dict] = []
-        else:
-            rows = self.connection.execute(
-                "SELECT parent_asin FROM products WHERE products MATCH ? "
-                "ORDER BY bm25(products, 0.0, 6.0, 4.0, 2.5, 2.5, 1.5, 1.0) LIMIT ?",
-                (expression, top_k),
-            ).fetchall()
-            recommendations = [{"parent_asin": str(row[0])} for row in rows]
-        return {
-            "message": "Here are the closest matches I found.",
-            "ask_attribute": None,
-            "recommendations": recommendations,
-            "usage": {"prompt_tokens": 0, "completion_tokens": 0},
+        history = self.diagnostics[session_id]
+        diagnostic = {
+            "turn": turn, "message": user_message, "timings": {},
+            "error": None, "stagnation": False,
         }
+        history.append(diagnostic)
+        stage = "intent"
+        started = perf_counter()
+
+        def record(**evidence: object) -> None:
+            nonlocal started
+            diagnostic.update(evidence)
+            diagnostic["timings"][stage] = perf_counter() - started
+            started = perf_counter()
+
+        try:
+            state = self.sessions.receive(session_id, turn, user_message)
+            record(
+                active_claims=[asdict(claim) for claim in state.active_claims],
+                unresolved=state.turns[-1].unresolved,
+            )
+
+            stage = "query"
+            query = build_retrieval_query(state.active_claims)
+            record(query=query)
+
+            route_hits = {}
+            diagnostic["route_hits"] = {}
+            for name, retriever in self.routes.items():
+                stage = name
+                route_hits[name] = retriever.search(query, 100)
+                diagnostic["route_hits"][name] = [asdict(hit) for hit in route_hits[name]]
+                record()
+
+            stage = "fusion"
+            fused = fuse_candidates(route_hits)
+            record(fused_ids=[candidate.parent_asin for candidate in fused])
+
+            stage = "cutoff"
+            candidates = apply_candidate_budget(fused, 300)
+            record(cutoff_ids=[candidate.parent_asin for candidate in candidates])
+
+            stage = "eligibility"
+            assessed = tuple(
+                assess_candidate_constraints(candidate, self.catalog[candidate.parent_asin], state.active_claims)
+                for candidate in candidates
+            )
+            retained, excluded = partition_candidate_eligibility(assessed)
+            record(
+                eligibility=[asdict(result) for result in assessed],
+                excluded_ids=[result.candidate.parent_asin for result in excluded],
+            )
+
+            stage = "ranking"
+            ranked = order_ranking_records(build_ranking_records(
+                retained, self.catalog, state.active_claims, LIGHT_UNCERTAINTY,
+            ))
+            record(ranking=[asdict(item) for item in ranked])
+
+            stage = "question"
+            decision = select_question(
+                retained, self.catalog, state.active_claims, asked_attributes(state), turn,
+            )
+            record(question=asdict(decision))
+
+            stage = "response"
+            response = assemble_response(ranked, decision, self.catalog, turn)
+            record(output=response, top_ten=[item["parent_asin"] for item in response["recommendations"]])
+
+            stage = "pending_question"
+            self.sessions.record_ask_attribute(session_id, response["ask_attribute"])
+            record()
+            diagnostic["stagnation"] = len(history) >= 3 and all(
+                previous["error"] is None
+                and previous.get("active_claims") == diagnostic["active_claims"]
+                and previous.get("top_ten") == diagnostic["top_ten"]
+                for previous in history[-3:]
+            )
+            return response
+        except Exception as error:
+            diagnostic["timings"][stage] = perf_counter() - started
+            diagnostic["error"] = {
+                "stage": stage, "type": type(error).__name__, "message": str(error),
+            }
+            raise
